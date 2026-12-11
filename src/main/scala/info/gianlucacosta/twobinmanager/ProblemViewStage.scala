@@ -1,13 +1,12 @@
 package info.gianlucacosta.twobinmanager
 
 import info.gianlucacosta.helios.Includes._
-import info.gianlucacosta.helios.apps.AppInfo
 import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.fx.app.AppInfo
 import info.gianlucacosta.helios.fx.stage.StackedStage
 import info.gianlucacosta.twobinmanager.util.BasicFormTextField
 import info.gianlucacosta.twobinpack.core.Problem
 import info.gianlucacosta.twobinpack.rendering.gallery.BlockGalleryPane
-
 import scalafx.geometry.Insets
 import scalafx.scene.Scene
 import scalafx.scene.control.ScrollPane

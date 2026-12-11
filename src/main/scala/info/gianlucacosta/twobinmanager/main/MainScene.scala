@@ -1,8 +1,7 @@
 package info.gianlucacosta.twobinmanager.main
 
+import info.gianlucacosta.helios.fx.app.AppInfo
 import javafx.stage.Stage
-
-import info.gianlucacosta.helios.apps.AppInfo
 import info.gianlucacosta.helios.fx.scene.fxml.FxmlScene
 import info.gianlucacosta.twobinmanager.AppDb
 

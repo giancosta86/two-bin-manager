@@ -2,16 +2,14 @@ package info.gianlucacosta.twobinmanager
 
 import java.time.Duration
 import javafx.beans.property.SimpleObjectProperty
-
 import info.gianlucacosta.helios.Includes._
-import info.gianlucacosta.helios.apps.AppInfo
 import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.fx.app.AppInfo
 import info.gianlucacosta.helios.fx.stage.StackedStage
 import info.gianlucacosta.twobinmanager.util.BasicFormTextField
 import info.gianlucacosta.twobinpack.core.{Problem, Solution}
 import info.gianlucacosta.twobinpack.rendering.frame.Frame
 import info.gianlucacosta.twobinpack.rendering.frame.axes.AxesPane
-
 import scalafx.Includes._
 import scalafx.beans.binding.Bindings
 import scalafx.geometry.Insets

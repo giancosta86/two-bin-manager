@@ -1,0 +1,56 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>info.gianlucacosta.aurora</groupId>
+        <artifactId>scala-base</artifactId>
+        <version>10.0.0-SNAPSHOT</version>
+    </parent>
+
+    <groupId>info.gianlucacosta.twobinpack</groupId>
+    <artifactId>twobinmanager</artifactId>
+    <version>4.0.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <description>Management application for two-dimensional packing</description>
+
+    <properties>
+        <mainClass>info.gianlucacosta.twobinmanager.App</mainClass>
+
+        <artifactInfoDirectory>info/gianlucacosta/twobinmanager</artifactInfoDirectory>
+
+        <appName>TwoBinManager</appName>
+        <copyrightYears>2016-2026</copyrightYears>
+        <copyrightHolder>Gianluca Costa</copyrightHolder>
+        <license>MIT</license>
+        <website>https://github.com/giancosta86/two-bin-manager</website>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.hsqldb</groupId>
+            <artifactId>hsqldb</artifactId>
+            <version>2.3.4</version>
+        </dependency>
+
+        <dependency>
+            <groupId>info.gianlucacosta.twobinpack</groupId>
+            <artifactId>twobinmanager-sdk</artifactId>
+            <version>4.0.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>info.gianlucacosta.helios</groupId>
+            <artifactId>helios-jpa</artifactId>
+            <version>2.0.0-SNAPSHOT</version>
+        </dependency>
+
+        <dependency>
+            <groupId>info.gianlucacosta.helios</groupId>
+            <artifactId>helios-reflection</artifactId>
+            <version>2.0.0-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+</project>

@@ -3,8 +3,6 @@ package info.gianlucacosta.twobinmanager
 import java.io.File
 
 import info.gianlucacosta.twobinmanager.db.{DbConnection, DbProblemRepository, DbSolutionRepository}
-import info.gianlucacosta.twobinpack.twobinmanager.ArtifactInfo
-
 
 /**
   * Simplifies access to the application's database
@@ -25,8 +23,8 @@ object AppDb {
 
     new DbConnection(
       "javax.persistence.jdbc.url" -> s"jdbc:hsqldb:file:${DbFile}",
-      "hibernate.show_sql" -> (!ArtifactInfo.release).toString,
-      "format_sql" -> (!ArtifactInfo.release).toString,
+      "hibernate.show_sql" -> (!AppInfo.release).toString,
+      "format_sql" -> (!AppInfo.release).toString,
       "hibernate.hbm2ddl.auto" -> ddlSetupMode
     )
   }

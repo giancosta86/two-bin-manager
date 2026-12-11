@@ -4,11 +4,10 @@ import java.io.{File, FileWriter}
 import java.time.Duration
 import javafx.fxml.FXML
 import javafx.stage.Stage
-
 import info.gianlucacosta.helios.Includes._
-import info.gianlucacosta.helios.apps.AppInfo
 import info.gianlucacosta.helios.desktop.DesktopUtils
 import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.fx.app.AppInfo
 import info.gianlucacosta.helios.fx.dialogs.about.AboutBox
 import info.gianlucacosta.helios.fx.dialogs.{Alerts, BusyDialog, InputDialogs}
 import info.gianlucacosta.twobinmanager.analytics.AnalyticsStage

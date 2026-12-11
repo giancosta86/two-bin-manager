@@ -3,28 +3,22 @@ package info.gianlucacosta.twobinmanager
 import java.io.File
 import java.util.concurrent.atomic.AtomicReference
 import javafx.stage.Stage
-
-import info.gianlucacosta.helios.apps.{AppInfo, AuroraAppInfo}
 import info.gianlucacosta.helios.desktop.DesktopUtils
-import info.gianlucacosta.helios.fx.application.{AppBase, SplashStage}
+import info.gianlucacosta.helios.fx.app.{AppBase, AppInfo, AppMain, SplashStage}
 import info.gianlucacosta.twobinmanager.main.MainScene
 import info.gianlucacosta.twobinmanager.plugins.{PluginsDirectoryWatcher, PluginsRegistry}
-import info.gianlucacosta.twobinpack.icons.MainIcon
-import info.gianlucacosta.twobinpack.twobinmanager.ArtifactInfo
-
 import scalafx.Includes._
 import scalafx.application.Platform
 import scalafx.stage.WindowEvent
 
-
-object App {
+object App extends AppMain[App](classOf[App]) {
   private val MajorVersion =
-    ArtifactInfo.version.split('.').head
+    AppInfo.version.split('.').head
 
   val Directory: File =
     new File(
       DesktopUtils.homeDirectory.get,
-      s".${ArtifactInfo.name}${MajorVersion}"
+      s".${AppInfo.name}${MajorVersion}"
     )
 
 
@@ -50,7 +44,7 @@ object App {
 /**
   * Program's entry point
   */
-class App extends AppBase(AuroraAppInfo(ArtifactInfo, MainIcon)) {
+class App extends AppBase(AppInfo) {
   override def startup(appInfo: AppInfo, splashStage: SplashStage, primaryStage: Stage): Unit = {
     App.Directory.mkdirs()
 

@@ -1,11 +1,10 @@
 package info.gianlucacosta.twobinmanager.server
 
-import info.gianlucacosta.helios.apps.AppInfo
 import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.fx.app.AppInfo
 import info.gianlucacosta.helios.fx.stage.StackedStage
 import info.gianlucacosta.twobinpack.core.ProblemBundle
 import info.gianlucacosta.twobinpack.io.repositories.{ProblemRepository, SolutionRepository}
-
 import scalafx.stage.Stage
 
 class ServerStage(
