@@ -1,31 +1,35 @@
 package info.gianlucacosta.twobinmanager.plugins
 
-import java.io.File
-
-import info.gianlucacosta.helios.reflections.PluginsReflections
-import info.gianlucacosta.helios.services.ServiceExplorer
-import info.gianlucacosta.twobinmanager.AppDb
+import info.gianlucacosta.helios.services.ServiceDirectory
+import info.gianlucacosta.twobinmanager.{AppDb, Directories}
 import info.gianlucacosta.twobinmanager.sdk.analytics.{AnalyticsProvider, ChartRetriever}
 import info.gianlucacosta.twobinmanager.sdk.generators.ProblemGenerator
 import info.gianlucacosta.twobinmanager.sdk.importers.Importer
 
+import java.nio.file.Files
+import java.time.Duration
+
 /**
   * Contains all the plugins for the application
-  *
-  * @param pluginsDirectoryOption The directory containing the JAR plugin files - or
-  *                               None, if no external plugins should be loaded
   */
-class PluginsRegistry(pluginsDirectoryOption: Option[File]) {
-  private val serviceExplorer: ServiceExplorer =
-    new ServiceExplorer(
-      PluginsReflections(
-        AppDb.getClass.getPackage.getName,
-        pluginsDirectoryOption
-      )
+class PluginsRegistry {
+  Files.createDirectories(
+    Directories.PluginsDirectory
+  )
+
+  private val serviceDirectory: ServiceDirectory =
+    new ServiceDirectory(
+      directory =
+        Directories.PluginsDirectory,
+      internalRootPackage =
+        Some(AppDb.getClass.getPackage.getName),
+      pollInterval =
+        Duration.ofMillis(4500)
     )
 
-  private val analyticsProviders: List[AnalyticsProvider] =
-    serviceExplorer.findServicesOfType(classOf[AnalyticsProvider])
+  private val analyticsProviders:Set[AnalyticsProvider] =
+    serviceDirectory
+      .servicesOfType[AnalyticsProvider]
 
   val analyticsDimensions: Map[String, ChartRetriever] =
     analyticsProviders
@@ -34,12 +38,14 @@ class PluginsRegistry(pluginsDirectoryOption: Option[File]) {
       )
       .toMap
 
-
   val problemGenerators: List[ProblemGenerator] =
-    serviceExplorer.findServicesOfType(classOf[ProblemGenerator])
+    serviceDirectory
+      .servicesOfType[ProblemGenerator]
+      .toList
       .sortBy(_.name)
 
-
-  val importers: List[Importer] =
-    serviceExplorer.findServicesOfType(classOf[Importer])
+  val importers: Set[Importer] = {
+    serviceDirectory
+      .servicesOfType[Importer]
+  }
 }

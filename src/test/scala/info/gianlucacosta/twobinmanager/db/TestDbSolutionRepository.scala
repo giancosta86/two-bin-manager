@@ -4,11 +4,11 @@ import java.time.Duration
 import java.util.UUID
 import javax.persistence.{PersistenceException, RollbackException}
 
-import info.gianlucacosta.helios.Includes._
 import info.gianlucacosta.helios.jpa.Includes._
 import info.gianlucacosta.twobinmanager.db.DbConversions._
 import info.gianlucacosta.twobinpack.core.Problem
 import info.gianlucacosta.twobinpack.test.SimpleTestData._
+import info.gianlucacosta.helios.time.DurationOps._
 
 
 class TestDbSolutionRepository extends DbTestBase {

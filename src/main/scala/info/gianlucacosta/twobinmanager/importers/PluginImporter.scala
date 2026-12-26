@@ -2,8 +2,7 @@ package info.gianlucacosta.twobinmanager.importers
 
 import java.io.File
 import java.nio.file.{FileAlreadyExistsException, Files, Paths}
-
-import info.gianlucacosta.twobinmanager.App
+import info.gianlucacosta.twobinmanager.Directories
 import info.gianlucacosta.twobinmanager.sdk.importers.Importer
 import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
 import info.gianlucacosta.twobinpack.io.repositories.{ProblemRepository, SolutionRepository}
@@ -27,11 +26,13 @@ class PluginImporter extends Importer {
     val sourcePath =
       file.toPath
 
-    App.PluginsDirectory.mkdirs()
+    Files.createDirectories(
+      Directories.PluginsDirectory
+    )
 
     val targetPath =
       Paths.get(
-        App.PluginsDirectory.toString,
+        Directories.PluginsDirectory.toString,
         file.getName
       )
 

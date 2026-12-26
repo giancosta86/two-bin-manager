@@ -4,9 +4,9 @@ import java.io.{File, FileWriter}
 import java.time.Duration
 import javafx.fxml.FXML
 import javafx.stage.Stage
-import info.gianlucacosta.helios.Includes._
+import info.gianlucacosta.helios.time.DurationOps._
 import info.gianlucacosta.helios.desktop.DesktopUtils
-import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.fx.stage.FileChooserOps._
 import info.gianlucacosta.helios.fx.app.AppInfo
 import info.gianlucacosta.helios.fx.dialogs.about.AboutBox
 import info.gianlucacosta.helios.fx.dialogs.{Alerts, BusyDialog, InputDialogs}
@@ -14,7 +14,7 @@ import info.gianlucacosta.twobinmanager.analytics.AnalyticsStage
 import info.gianlucacosta.twobinmanager.importers.ImportService
 import info.gianlucacosta.twobinmanager.sdk.analytics.ChartRetriever
 import info.gianlucacosta.twobinmanager.server.ServerStage
-import info.gianlucacosta.twobinmanager.{App, ProblemViewStage, SolutionsViewStage}
+import info.gianlucacosta.twobinmanager.{App, Directories, ProblemViewStage, SolutionsViewStage}
 import info.gianlucacosta.twobinpack.core.{Problem, ProblemBundle, Solution, StandardProblem}
 import info.gianlucacosta.twobinpack.io.bundle.ProblemBundleWriter
 import info.gianlucacosta.twobinpack.io.csv.SolutionCsvWriter
@@ -28,6 +28,8 @@ import scalafx.application.Platform
 import scalafx.scene.control.Alert.AlertType
 import scalafx.scene.input.{DragEvent, TransferMode}
 import scalafx.stage.FileChooser
+
+import java.nio.file.Files
 
 /**
   * Controller for the main scene, which resides in the primary stage
@@ -494,9 +496,11 @@ class MainController {
 
   @FXML
   def openPluginsFolder(): Unit = {
-    App.PluginsDirectory.mkdirs()
+    Files.createDirectories(
+      Directories.PluginsDirectory
+    )
 
-    DesktopUtils.openFile(App.PluginsDirectory)
+    DesktopUtils.openFile(Directories.PluginsDirectory)
   }
 
 

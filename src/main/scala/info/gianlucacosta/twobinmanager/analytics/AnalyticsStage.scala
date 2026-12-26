@@ -4,9 +4,12 @@ import java.io.{FileOutputStream, FileWriter, PrintWriter}
 import javafx.beans.property.SimpleObjectProperty
 import javafx.scene.Node
 import javafx.stage.Stage
-import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.fx.stage.StageOps._
+import info.gianlucacosta.helios.fx.stage.FileChooserOps._
+import info.gianlucacosta.helios.fx.scene.chart.MonoSeriesChartOps._
 import info.gianlucacosta.helios.fx.app.AppInfo
 import info.gianlucacosta.helios.fx.dialogs.{Alerts, BusyDialog}
+import info.gianlucacosta.helios.fx.scene.NodeOps._
 import info.gianlucacosta.helios.fx.stage.StackedStage
 import info.gianlucacosta.twobinmanager.sdk.analytics.{ChartRetriever, IntermediateCache}
 import info.gianlucacosta.twobinpack.core.Solution

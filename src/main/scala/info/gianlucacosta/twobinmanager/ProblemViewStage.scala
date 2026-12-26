@@ -1,8 +1,8 @@
 package info.gianlucacosta.twobinmanager
 
-import info.gianlucacosta.helios.Includes._
-import info.gianlucacosta.helios.fx.Includes._
+import info.gianlucacosta.helios.time.DurationOps._
 import info.gianlucacosta.helios.fx.app.AppInfo
+import info.gianlucacosta.helios.fx.stage.StageOps._
 import info.gianlucacosta.helios.fx.stage.StackedStage
 import info.gianlucacosta.twobinmanager.util.BasicFormTextField
 import info.gianlucacosta.twobinpack.core.Problem

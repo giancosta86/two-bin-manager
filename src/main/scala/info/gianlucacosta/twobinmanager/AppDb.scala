@@ -1,18 +1,16 @@
 package info.gianlucacosta.twobinmanager
 
-import java.io.File
-
 import info.gianlucacosta.twobinmanager.db.{DbConnection, DbProblemRepository, DbSolutionRepository}
+
+import java.nio.file.{Files, Path, Paths}
 
 /**
   * Simplifies access to the application's database
   */
 object AppDb {
-  val DbFile: File =
-    new File(
-      App.Directory,
-      "db"
-    )
+  val DbFile: Path =
+    Directories.StorageDirectory
+      .resolve("db")
 
   val DbConnection: DbConnection = {
     val ddlSetupMode: String =
@@ -37,26 +35,32 @@ object AppDb {
 
 
   private def dbExists: Boolean = {
+    val absoluteDbPath =
+      DbFile.toAbsolutePath
+
     val dbTempDirectory =
-      new File(
-        DbFile.getAbsolutePath + ".tmp"
+      Paths.get(
+        absoluteDbPath.toString + ".tmp"
       )
 
     val dbLogFile =
-      new File(
-        DbFile.getAbsolutePath + ".log"
+      Paths.get(
+        absoluteDbPath.toString + ".log"
       )
 
     val dbScriptFile =
-      new File(
-        DbFile.getAbsolutePath + ".script"
+      Paths.get(
+        absoluteDbPath.toString + ".script"
       )
 
     val dbPropertiesFile =
-      new File(
-        DbFile.getAbsolutePath + ".properties"
+      Paths.get(
+        absoluteDbPath.toString + ".properties"
       )
 
-    dbTempDirectory.isDirectory || dbLogFile.isFile || dbScriptFile.isFile || dbPropertiesFile.isFile
+    Files.isDirectory(dbTempDirectory) ||
+      Files.isRegularFile(dbLogFile) ||
+      Files.isRegularFile(dbScriptFile) ||
+      Files.isRegularFile(dbPropertiesFile)
   }
 }
