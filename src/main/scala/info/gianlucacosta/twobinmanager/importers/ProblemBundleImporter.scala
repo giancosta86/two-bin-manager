@@ -1,10 +1,9 @@
 package info.gianlucacosta.twobinmanager.importers
 
-import java.io.{BufferedReader, File, StringReader}
+import java.io.{BufferedReader, StringReader}
 import java.nio.charset.Charset
-import java.nio.file.Files
+import java.nio.file.{Files, Path}
 import java.util.regex.Pattern
-
 import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
 import info.gianlucacosta.twobinpack.core.Problem
 import info.gianlucacosta.twobinpack.io.FileExtensions
@@ -32,7 +31,7 @@ object ProblemBundleImporter {
   * Imports problem bundles - according to version 1 of the document format
   */
 class ProblemBundleImporter extends ProblemBundleImporterBase {
-  override protected def readProblems(file: File, outputWriter: OutputWriter): Set[Problem] = {
+  override protected def readProblems(file: Path, outputWriter: OutputWriter): Set[Problem] = {
     val updatedFileContent =
       replaceTimeLimitInMinutesTag(file)
 
@@ -47,9 +46,9 @@ class ProblemBundleImporter extends ProblemBundleImporterBase {
   }
 
 
-  private def replaceTimeLimitInMinutesTag(file: File): String = {
+  private def replaceTimeLimitInMinutesTag(file: Path): String = {
     val sourceBytes =
-      Files.readAllBytes(file.toPath)
+      Files.readAllBytes(file)
 
     val fileContent =
       new String(sourceBytes, Charset.forName("utf-8"))
@@ -87,6 +86,6 @@ class ProblemBundleImporter extends ProblemBundleImporterBase {
     }
   }
 
-  override def canImport(file: File): Boolean =
-    file.getName.toLowerCase.endsWith(FileExtensions.ProblemBundle)
+  override def canImport(file: Path): Boolean =
+    file.getFileName.toString.toLowerCase.endsWith(FileExtensions.ProblemBundle)
 }

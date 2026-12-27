@@ -1,7 +1,6 @@
 package info.gianlucacosta.twobinmanager.importers
 
-import java.io.File
-import java.nio.file.{FileAlreadyExistsException, Files, Paths}
+import java.nio.file.{FileAlreadyExistsException, Files, Path, Paths}
 import info.gianlucacosta.twobinmanager.Directories
 import info.gianlucacosta.twobinmanager.sdk.importers.Importer
 import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
@@ -11,20 +10,17 @@ import info.gianlucacosta.twobinpack.io.repositories.{ProblemRepository, Solutio
   * Imports plugin JAR files
   */
 class PluginImporter extends Importer {
-  override def canImport(file: File): Boolean =
-    file.getName.toLowerCase.endsWith(".jar")
+  override def canImport(file: Path): Boolean =
+    file.getFileName.toString.toLowerCase.endsWith(".jar")
 
   override def importFile(
-                           file: File,
+                           file: Path,
                            outputWriter: OutputWriter,
                            problemRepository: ProblemRepository,
                            solutionRepository: SolutionRepository
                          ): Unit = {
     outputWriter.printSubHeader(s"Importing plugin JAR...")
     outputWriter.println()
-
-    val sourcePath =
-      file.toPath
 
     Files.createDirectories(
       Directories.PluginsDirectory
@@ -33,12 +29,12 @@ class PluginImporter extends Importer {
     val targetPath =
       Paths.get(
         Directories.PluginsDirectory.toString,
-        file.getName
+        file.getFileName.toString
       )
 
 
     try {
-      Files.copy(sourcePath, targetPath)
+      Files.copy(file, targetPath)
 
       outputWriter.printOutcome("Plugin successfully imported")
     } catch {

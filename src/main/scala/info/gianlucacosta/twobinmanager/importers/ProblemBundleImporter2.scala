@@ -1,13 +1,13 @@
 package info.gianlucacosta.twobinmanager.importers
 
-import java.io.File
-
 import info.gianlucacosta.twobinpack.io.FileExtensions
+
+import java.nio.file.Path
 
 /**
   * Imports problem bundles - according to version 2 of the document format
   */
 class ProblemBundleImporter2 extends ProblemBundleImporterBase {
-  override def canImport(file: File): Boolean =
-    file.getName.toLowerCase.endsWith(FileExtensions.ProblemBundle_v2)
+  override def canImport(file: Path): Boolean =
+    file.getFileName.toString.toLowerCase.endsWith(FileExtensions.ProblemBundle_v2)
 }

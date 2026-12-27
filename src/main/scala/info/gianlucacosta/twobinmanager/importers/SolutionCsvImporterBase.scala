@@ -1,7 +1,6 @@
 package info.gianlucacosta.twobinmanager.importers
 
-import java.io.{BufferedReader, File, FileReader}
-
+import java.io.{BufferedReader, FileReader}
 import info.gianlucacosta.twobinmanager.sdk.importers.SolutionImporter
 import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
 import info.gianlucacosta.twobinpack.core.Solution
@@ -9,6 +8,7 @@ import info.gianlucacosta.twobinpack.io.MissingProblemException
 import info.gianlucacosta.twobinpack.io.csv.SolutionCsvReaderBase
 import info.gianlucacosta.twobinpack.io.repositories.ProblemRepository
 
+import java.nio.file.Path
 import scala.annotation.tailrec
 
 /**
@@ -18,13 +18,15 @@ abstract class SolutionCsvImporterBase[TSolutionsReader <: SolutionCsvReaderBase
   protected def createSolutionsReader(sourceReader: BufferedReader, problemRepository: ProblemRepository): TSolutionsReader
 
   protected override def readSolutions(
-                                        file: File,
+                                        file: Path,
                                         outputWriter: OutputWriter,
                                         problemRepository: ProblemRepository
                                       ): Set[Solution] = {
     val sourceReader =
       new BufferedReader(
-        new FileReader(file)
+        new FileReader(
+          file.toFile
+        )
       )
 
 

@@ -1,6 +1,6 @@
 package info.gianlucacosta.twobinmanager.main
 
-import java.io.{File, FileWriter}
+import java.io.FileWriter
 import java.time.Duration
 import javafx.fxml.FXML
 import javafx.stage.Stage
@@ -29,7 +29,7 @@ import scalafx.scene.control.Alert.AlertType
 import scalafx.scene.input.{DragEvent, TransferMode}
 import scalafx.stage.FileChooser
 
-import java.nio.file.Files
+import java.nio.file.{Files, Path}
 
 /**
   * Controller for the main scene, which resides in the primary stage
@@ -96,8 +96,8 @@ class MainController {
     importLabel.onDragDropped =
       (event: DragEvent) => {
         if (event.dragboard.files != null) {
-          val filesToImport: Iterable[File] =
-            event.dragboard.files
+          val filesToImport: Iterable[Path] =
+            event.dragboard.files.map(_.toPath)
 
           new BusyDialog(stage, "Importing files...") {
             run {
@@ -284,7 +284,11 @@ class MainController {
 
       if (problemBundleFile != null) {
         val problemBundleWriter =
-          new ProblemBundleWriter(new FileWriter(problemBundleFile))
+          new ProblemBundleWriter(
+            new FileWriter(
+              problemBundleFile.toFile
+            )
+          )
 
 
         try {
@@ -335,7 +339,11 @@ class MainController {
           new StandardProblem(problem)
 
         val standardProblemWriter =
-          new StandardProblemWriter(new FileWriter(targetFile))
+          new StandardProblemWriter(
+            new FileWriter(
+              targetFile.toFile
+            )
+          )
 
         try {
           standardProblemWriter.writeStandardProblem(standardProblem)
@@ -427,7 +435,11 @@ class MainController {
 
         if (solutionFile != null) {
           val solutionWriter =
-            new SolutionCsvWriter(new FileWriter(solutionFile))
+            new SolutionCsvWriter(
+              new FileWriter(
+                solutionFile.toFile
+              )
+            )
 
           try {
             solutions.foreach(solution =>

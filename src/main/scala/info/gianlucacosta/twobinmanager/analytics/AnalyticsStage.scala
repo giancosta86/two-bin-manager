@@ -271,7 +271,9 @@ class AnalyticsStage(
 
       if (imageFile != null) {
         val outputStream =
-          new FileOutputStream(imageFile)
+          new FileOutputStream(
+            imageFile.toFile
+          )
 
         try {
           chart.exportAsImage(outputStream)
@@ -296,7 +298,9 @@ class AnalyticsStage(
       if (csvFile != null) {
         val outputWriter =
           new PrintWriter(
-            new FileWriter(csvFile)
+            new FileWriter(
+              csvFile.toFile
+            )
           )
 
         try {

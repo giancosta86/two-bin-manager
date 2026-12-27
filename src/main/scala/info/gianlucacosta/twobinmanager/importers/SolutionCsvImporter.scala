@@ -1,10 +1,11 @@
 package info.gianlucacosta.twobinmanager.importers
 
-import java.io.{BufferedReader, File}
-
+import java.io.BufferedReader
 import info.gianlucacosta.twobinpack.io.FileExtensions
 import info.gianlucacosta.twobinpack.io.csv.SolutionCsvReader
 import info.gianlucacosta.twobinpack.io.repositories.ProblemRepository
+
+import java.nio.file.Path
 
 /**
   * Imports one or more solutions from a dedicated CSV file - according to version 1 of the document format
@@ -25,6 +26,6 @@ class SolutionCsvImporter extends SolutionCsvImporterBase[SolutionCsvReader] {
   }
 
 
-  override def canImport(file: File): Boolean =
-    file.getName.toLowerCase.endsWith(FileExtensions.CsvSolutionFile)
+  override def canImport(file: Path): Boolean =
+    file.getFileName.toString.toLowerCase.endsWith(FileExtensions.CsvSolutionFile)
 }

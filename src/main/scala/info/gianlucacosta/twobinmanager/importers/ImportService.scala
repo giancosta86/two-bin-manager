@@ -1,10 +1,11 @@
 package info.gianlucacosta.twobinmanager.importers
 
-import java.io.{File, StringWriter}
-
+import java.io.StringWriter
 import info.gianlucacosta.twobinmanager.sdk.importers.Importer
 import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
 import info.gianlucacosta.twobinmanager.{App, AppDb}
+
+import java.nio.file.Path
 
 /**
   * Imports one or more files, using the available Importer instances
@@ -17,7 +18,7 @@ object ImportService {
     * @param files The files to import
     * @return The log string
     */
-  def importFiles(files: Iterable[File]): String = {
+  def importFiles(files: Iterable[Path]): String = {
     val stringWriter =
       new StringWriter
 
@@ -27,9 +28,9 @@ object ImportService {
 
     files
       .toList
-      .sortBy(_.getName)
+      .sortBy(_.getFileName.toString)
       .foreach(file => {
-        outputWriter.printHeader(s"Importing file '${file.getAbsolutePath}'")
+        outputWriter.printHeader(s"Importing file '${file.toAbsolutePath}'")
 
         val importerOption: Option[Importer] =
           App.PluginsRegistry.importers.find(_.canImport(file))

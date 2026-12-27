@@ -1,10 +1,9 @@
 package info.gianlucacosta.twobinmanager.importers
 
-import java.io.{BufferedReader, File, FileReader}
+import java.io.{BufferedReader, FileReader}
 import java.time.Duration
 import java.util.UUID
 import java.util.concurrent.Semaphore
-
 import info.gianlucacosta.helios.fx.dialogs.InputDialogs
 import info.gianlucacosta.twobinmanager.AppDb
 import info.gianlucacosta.twobinmanager.sdk.importers.ProblemImporter
@@ -12,16 +11,23 @@ import info.gianlucacosta.twobinmanager.sdk.io.OutputWriter
 import info.gianlucacosta.twobinpack.core.{FrameMode, FrameTemplate, Problem}
 import info.gianlucacosta.twobinpack.io.standard.StandardProblemReader
 import info.gianlucacosta.twobinpack.io.{FileExtensions, ProblemNameDialogs}
-
 import scalafx.application.Platform
+
+import java.nio.file.Path
 
 /**
   * Imports a standard problem
   */
 class StandardProblemImporter extends ProblemImporter {
-  override protected def readProblems(file: File, outputWriter: OutputWriter): Set[Problem] = {
+  override protected def readProblems(file: Path, outputWriter: OutputWriter): Set[Problem] = {
     val standardProblemReader =
-      new StandardProblemReader(new BufferedReader(new FileReader(file)))
+      new StandardProblemReader(
+        new BufferedReader(
+          new FileReader(
+            file.toFile
+          )
+        )
+      )
 
 
     try {
@@ -29,14 +35,17 @@ class StandardProblemImporter extends ProblemImporter {
         standardProblemReader.readStandardProblem()
 
       val problemDialogHeader =
-        s"Import '${file.getName}'..."
+        s"Import '${file.getFileName}'..."
 
 
       val id =
         UUID.randomUUID()
 
+      val fileNameString =
+        file.getFileName.toString
+
       val defaultProblemName =
-        file.getName.splitAt(file.getName.lastIndexOf("."))._1
+        fileNameString.splitAt(fileNameString.lastIndexOf("."))._1
 
 
       val guiInputReadySemaphore =
@@ -137,6 +146,6 @@ class StandardProblemImporter extends ProblemImporter {
   }
 
 
-  override def canImport(file: File): Boolean =
-    file.getName.toLowerCase.endsWith(FileExtensions.StandardProblem)
+  override def canImport(file: Path): Boolean =
+    file.getFileName.toString.toLowerCase.endsWith(FileExtensions.StandardProblem)
 }
